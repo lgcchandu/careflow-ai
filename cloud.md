@@ -1,0 +1,4 @@
+# Cloud deployment plan (not executed)
+Build both Docker images, push to AWS ECR or GCP Artifact Registry, and replace image placeholders in kubernetes/app.yaml. Provision PostgreSQL using RDS or Cloud SQL, create a Kubernetes secret named careflow-db with key url, and deploy to EKS or GKE. Use kubectl port-forward svc/web 3000:3000 for private testing. Do not expose publicly: authentication, TLS, audit logging and production security are not implemented. Cloud resources may incur costs. Delete resources after testing.
+
+BigQuery: create a disposable dataset, authenticate with application default credentials, install bigquery/requirements.txt, set BIGQUERY_TABLE to a dedicated project.dataset.table, then run bigquery/export.py. This overwrites the selected table. Run analytics.sql after replacing placeholders. No cloud execution is claimed.

@@ -1,15 +1,7 @@
-FROM node:22-alpine AS build
-WORKDIR /src
-COPY frontend/package.json .
-RUN npm install
-COPY frontend/ .
-RUN npm run build
-FROM node:22-alpine
+FROM python:3.12-slim
 WORKDIR /app
-COPY api-gateway/package.json .
-RUN npm install --omit=dev
-COPY api-gateway/server.mjs .
-COPY --from=build /src/dist public
-USER node
-EXPOSE 3000
-CMD ["npm","start"]
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY main.py .
+USER 10001
+CMD ["uvicorn","main:app","--host","0.0.0.0","--port","8000"]
